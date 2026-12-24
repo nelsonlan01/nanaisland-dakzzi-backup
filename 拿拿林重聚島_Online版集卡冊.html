@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>拿拿林重聚島 (港服) Online 版集卡冊 v.0.45</title>
+<title>拿拿林重聚島 (港服) Online 版集卡冊 v.0.5</title>
 <style>
   :root {
     --bg: #0f1419;
@@ -193,13 +193,209 @@
     color: #fff;
   }
 
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .tab-btn {
+    padding: 10px 22px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tab-btn:hover {
+    background: #1e2a3d;
+    color: var(--text);
+  }
+  .tab-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .tab-panel {
+    display: none;
+  }
+  .tab-panel.active {
+    display: block;
+  }
+
+  /* Draw counters - 9宫格 style full width */
+  .draw-header {
+    margin-bottom: 16px;
+  }
+  .draw-header h2 {
+    font-size: 1.25rem;
+    margin-bottom: 4px;
+  }
+  .draw-meta {
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+  .total-bar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .total-bar .total-label {
+    font-size: 1rem;
+    color: var(--muted);
+  }
+  .total-bar .total-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fbbf24;
+    font-variant-numeric: tabular-nums;
+  }
+  .counter-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    width: 100%;
+  }
+  @media (max-width: 700px) {
+    .counter-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 420px) {
+    .counter-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .counter-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 10px 12px;
+    text-align: center;
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .counter-card .label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.35;
+    min-height: 2.7em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .counter-card .value {
+    font-size: 2.2rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    margin: 8px 0;
+    color: #fff;
+  }
+  .counter-card .btns {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+  .counter-card button {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    background: #1e3a5f;
+    color: #93c5fd;
+    font-size: 1.15rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+  }
+  .counter-card button:hover {
+    background: #2563eb;
+    color: #fff;
+  }
+  .counter-card button.reset {
+    font-size: 1rem;
+  }
+  .draw-actions {
+    margin-top: 20px;
+    text-align: center;
+  }
+  .danger-btn {
+    padding: 10px 20px;
+    background: rgba(239,68,68,0.15);
+    border: 1px solid rgba(239,68,68,0.4);
+    color: #f87171;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .danger-btn:hover {
+    background: rgba(239,68,68,0.3);
+  }
+
+
+  .total-bar {
+    flex-wrap: wrap;
+  }
+  .stats-btn {
+    padding: 8px 16px;
+    background: var(--accent);
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .stats-btn:hover {
+    background: var(--accent-hover);
+  }
+  .stats-log-wrap {
+    margin-bottom: 16px;
+  }
+  .stats-log-label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .stats-log {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    padding: 10px 12px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    resize: vertical;
+    min-height: 80px;
+  }
+  .stats-log:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
 </style>
 </head>
 <body>
 <div class="container">
   <header>
-    <h1>拿拿林重聚島 (港服) Online 版集卡冊 v.0.45</h1>
-    <div class="meta">日期：20261130 · 共 <span id="totalCount">420</span> 張卡 · 點擊欄位標題可排序</div>
+    <h1>拿拿林重聚島 (港服) Online 版集卡冊 v.0.5</h1>
+    <div class="meta">日期：20261201 · 共 <span id="totalCount">420</span> 張卡 · 點擊欄位標題可排序</div>
   </header>
 
   <div class="tabs">
@@ -270,7 +466,16 @@
   <div id="tab-draw" class="tab-panel">
     <div class="draw-header">
       <h2>抽獎計數器</h2>
-      <p class="draw-meta">記錄每次抽獎結果 · 數字會自動儲存在瀏覽器</p>
+      <p class="draw-meta">記錄每次抽獎結果 · 數字不會儲存（重新整理會清零）</p>
+    </div>
+    <div class="total-bar">
+      <span class="total-label">全部項目合計（抽咗幾多）</span>
+      <span class="total-value" id="totalSum">0</span>
+      <button type="button" id="statsBtn" class="stats-btn">統計</button>
+    </div>
+    <div class="stats-log-wrap">
+      <label class="stats-log-label">統計結果（可複製）</label>
+      <textarea id="statsLog" class="stats-log" rows="4" placeholder="撳上方「統計」後，會自動寫入而家有數量嘅項目…"></textarea>
     </div>
     <div class="counter-grid" id="counterGrid">
       <!-- counters injected by JS -->
@@ -371,7 +576,6 @@ function sortData(col, type) {
 }
 
 function filterData(query) {
-  // now delegates to applyFilters which also respects category
   applyFilters();
 }
 
@@ -388,101 +592,18 @@ document.getElementById('searchInput').addEventListener('input', (e) => {
 // Default: 卡號 ascending
 sortData(2, 'number');
 
-// ===== Tab switching =====
-document.querySelectorAll('.tab-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
-  });
-});
-
-// ===== Draw counters =====
-const COUNTER_DEFS = [
-  { id: 'long',   label: '龍' },
-  { id: 'tou',    label: '頭<br>不滅的勇士套件' },
-  { id: 'shan',   label: '衫<br>不滅的勇士套件' },
-  { id: 'ku',     label: '褲<br>不滅的勇士套件' },
-  { id: 's41',    label: '(4-1) 石50atk200mp<br>勇士的寶石' },
-  { id: 's42',    label: '(4-2) 石8%卡<br>勇士的寶石' },
-  { id: 's43',    label: '(4-3) 石3%卡+吸血<br>勇士的寶石' },
-  { id: 'jiaju',  label: '傢俱' },
-  { id: 'mianbao',label: '生命麵包' },
-  { id: 'yinliao',label: '飲料' },
-  { id: 'coin',   label: '2000蚊' },
-  { id: 'draws',  label: '幾多抽' },
-];
-
-const STORAGE_KEY = 'nana_draw_counters_v1';
-
-function loadCounters() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : {};
-  } catch { return {}; }
-}
-
-function saveCounters(data) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-}
-
-function getCount(id) {
-  const data = loadCounters();
-  return data[id] || 0;
-}
-
-function setCount(id, val) {
-  const data = loadCounters();
-  data[id] = Math.max(0, val);
-  saveCounters(data);
-  const el = document.getElementById('val-' + id);
-  if (el) el.textContent = data[id];
-}
-
-function renderCounters() {
-  const grid = document.getElementById('counterGrid');
-  if (!grid) return;
-  let html = '';
-  for (const c of COUNTER_DEFS) {
-    const val = getCount(c.id);
-    html += `
-      <div class="counter-card">
-        <div class="label">${c.label}</div>
-        <div class="value" id="val-${c.id}">${val}</div>
-        <div class="btns">
-          <button onclick="setCount('${c.id}', getCount('${c.id}') - 1)">−</button>
-          <button class="reset" onclick="setCount('${c.id}', 0)" title="重置">↻</button>
-          <button onclick="setCount('${c.id}', getCount('${c.id}') + 1)">+</button>
-        </div>
-      </div>`;
-  }
-  grid.innerHTML = html;
-}
-
-document.getElementById('resetAllBtn')?.addEventListener('click', () => {
-  if (confirm('確定要將所有計數清零？')) {
-    saveCounters({});
-    renderCounters();
-  }
-});
-
-// init counters when page loads
-renderCounters();
-
-
 // ===== Category tag filters =====
 let currentCat = 'all';
 
 function buildCatFilters() {
   const cats = new Set();
-  rawData.forEach(r => { if (r[8]) cats.add(r[8]); }); // 類別 is index 8
+  rawData.forEach(r => { if (r[8]) cats.add(r[8]); });
   const sorted = Array.from(cats).sort((a,b) => a.localeCompare(b, 'zh-Hant'));
   const box = document.getElementById('catFilters');
   if (!box) return;
   let html = '<button class="cat-btn active" data-cat="all">全部</button>';
   sorted.forEach(cat => {
-    html += `<button class="cat-btn" data-cat="${cat}">${cat}</button>`;
+    html += '<button class="cat-btn" data-cat="' + cat + '">' + cat + '</button>';
   });
   box.innerHTML = html;
   box.querySelectorAll('.cat-btn').forEach(btn => {
@@ -500,28 +621,181 @@ function applyFilters() {
   filteredIndices = [];
   for (let i = 0; i < rawData.length; i++) {
     const row = rawData[i];
-    // category filter
     if (currentCat !== 'all' && row[8] !== currentCat) continue;
-    // text search
     if (query && !row.some(cell => String(cell).toLowerCase().includes(query))) continue;
     filteredIndices.push(i);
   }
-  // re-apply current sort without flipping
-  const th = document.querySelector(`th[data-col="${currentSort.col}"]`);
+  const th = document.querySelector('th[data-col="' + currentSort.col + '"]');
   const type = th ? th.dataset.type : 'string';
   const wasAsc = currentSort.asc;
   currentSort.asc = !wasAsc;
   sortData(currentSort.col, type);
 }
 
-// Override the search input to use applyFilters
-document.getElementById('searchInput')?.addEventListener('input', (e) => {
+// make filterData use applyFilters
+function filterData(query) {
   applyFilters();
-});
+}
 
-// Build filters after data is ready
 buildCatFilters();
 
+
+// ===== Tab switching =====
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    const panel = document.getElementById('tab-' + btn.dataset.tab);
+    if (panel) panel.classList.add('active');
+  });
+});
+
+// ===== Draw counters (DOM is source of truth) =====
+const COUNTER_DEFS = [
+  { id: 'long',   label: '寵物' },
+  { id: 'tou',    label: '頭<br>不滅的勇士套件' },
+  { id: 'shan',   label: '衫<br>不滅的勇士套件' },
+  { id: 'ku',     label: '褲<br>不滅的勇士套件' },
+  { id: 's41',    label: '(4-1) 石50atk200mp<br>勇士的寶石' },
+  { id: 's42',    label: '(4-2) 石8%卡<br>勇士的寶石' },
+  { id: 's43',    label: '(4-3) 石3%卡+吸血<br>勇士的寶石' },
+  { id: 'jiaju',  label: '傢俱' },
+  { id: 'mianbao',label: '生命麵包' },
+  { id: 'yinliao',label: '飲料' },
+  { id: 'coin',   label: '2000蚊' },
+  { id: 'draws',  label: '幾多抽' },
+];
+
+const SHORT_LABEL = {
+  long: '寵物',
+  tou: '頭',
+  shan: '衫',
+  ku: '褲',
+  s41: '4-1',
+  s42: '4-2',
+  s43: '4-3',
+  jiaju: '傢俱',
+  mianbao: '生命麵包',
+  yinliao: '飲料',
+  coin: '2000蚊',
+  draws: '幾多抽'
+};
+
+function readCount(id) {
+  const el = document.getElementById('val-' + id);
+  if (!el) return 0;
+  const n = parseInt(el.textContent, 10);
+  return isNaN(n) ? 0 : n;
+}
+
+function writeCount(id, val) {
+  const el = document.getElementById('val-' + id);
+  if (el) el.textContent = Math.max(0, val);
+}
+
+function updateTotal() {
+  let sum = 0;
+  COUNTER_DEFS.forEach(c => {
+    if (c.id !== 'draws') sum += readCount(c.id);
+  });
+  const el = document.getElementById('totalSum');
+  if (el) el.textContent = sum;
+}
+
+function changeCount(id, delta) {
+  writeCount(id, readCount(id) + delta);
+  updateTotal();
+}
+
+function resetCount(id) {
+  writeCount(id, 0);
+  updateTotal();
+}
+
+function doStats() {
+  const parts = [];
+  COUNTER_DEFS.forEach(c => {
+    if (c.id === 'draws') return; // 幾多抽 用喺最前，唔重複列
+    const n = readCount(c.id);
+    if (n > 0) {
+      parts.push((SHORT_LABEL[c.id] || c.id) + ' - ' + n + '次');
+    }
+  });
+  const log = document.getElementById('statsLog');
+  if (!log) return;
+  // 共抽左 = 全部項目合計（唔計「幾多抽」本身）
+  let drawTimes = 0;
+  COUNTER_DEFS.forEach(c => {
+    if (c.id !== 'draws') drawTimes += readCount(c.id);
+  });
+  if (parts.length === 0 && drawTimes === 0) {
+    alert('而家所有項目都係 0，冇嘢可統計');
+    return;
+  }
+  let line = '【共抽左 ' + drawTimes + ' 次】';
+  if (parts.length > 0) {
+    line += ' ' + parts.join(', ');
+  }
+  if (log.value.trim()) {
+    log.value = log.value.replace(/\s+$/, '') + '\n' + line;
+  } else {
+    log.value = line;
+  }
+  log.scrollTop = log.scrollHeight;
+}
+
+function renderCounters() {
+  const grid = document.getElementById('counterGrid');
+  if (!grid) return;
+  let html = '';
+  COUNTER_DEFS.forEach(c => {
+    html += '<div class="counter-card" data-id="' + c.id + '">' +
+      '<div class="label">' + c.label + '</div>' +
+      '<div class="value" id="val-' + c.id + '">0</div>' +
+      '<div class="btns">' +
+        '<button type="button" class="btn-minus" data-id="' + c.id + '">−</button>' +
+        '<button type="button" class="btn-reset reset" data-id="' + c.id + '" title="重置">↻</button>' +
+        '<button type="button" class="btn-plus" data-id="' + c.id + '">+</button>' +
+      '</div></div>';
+  });
+  grid.innerHTML = html;
+
+  // bind buttons via event delegation (reliable)
+  grid.onclick = function(e) {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    const id = btn.getAttribute('data-id');
+    if (!id) return;
+    if (btn.classList.contains('btn-plus')) changeCount(id, 1);
+    else if (btn.classList.contains('btn-minus')) changeCount(id, -1);
+    else if (btn.classList.contains('btn-reset')) resetCount(id);
+  };
+
+  updateTotal();
+}
+
+// bind stats + reset-all
+(function bindDrawButtons() {
+  const statsBtn = document.getElementById('statsBtn');
+  if (statsBtn) {
+    statsBtn.onclick = function(e) {
+      e.preventDefault();
+      doStats();
+    };
+  }
+  const resetAll = document.getElementById('resetAllBtn');
+  if (resetAll) {
+    resetAll.onclick = function() {
+      if (confirm('確定要將所有計數清零？')) {
+        COUNTER_DEFS.forEach(c => writeCount(c.id, 0));
+        updateTotal();
+      }
+    };
+  }
+})();
+
+renderCounters();
 </script>
 </body>
 </html>
